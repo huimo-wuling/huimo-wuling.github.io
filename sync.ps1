@@ -14,7 +14,15 @@ try {
     }
 
     git commit -m $Message
+    if ($LASTEXITCODE -ne 0) {
+        throw "git commit failed with exit code $LASTEXITCODE"
+    }
+
     git push origin main
+    if ($LASTEXITCODE -ne 0) {
+        throw "git push failed with exit code $LASTEXITCODE"
+    }
+
     Write-Host "Synced to origin/main."
 }
 finally {
