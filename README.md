@@ -13,7 +13,7 @@
 | 角色 | Characters | 灰漠、兀凌·韫 |
 | 摄影 | Photography | 预留分区，内容待补 |
 | 周边 | Merchandise | 预留分区，内容待补 |
-| 留言板 | Message Board | 预留分区，功能待补 |
+| 留言板 | Message Board | GitHub Discussions + giscus |
 | 友链 | Friends | 预留分区，链接待补 |
 | 关于 | About | 项目、作者、授权、FAQ、联系 |
 
@@ -24,7 +24,7 @@
 3. 02 旅途：主线推荐 + 序章 / 中段 / 终章三个阅读锚点
 4. 03 世界：灵气 / 时间 / 极地三个位面
 5. 04 角色：两位核心角色
-6. 05 更多分区：摄影 / 周边 / 留言板 / 友链，目前留白
+6. 05 更多分区：摄影 / 周边 / 留言板 / 友链，其中留言板已开放
 7. 引言带 + 五列页脚
 
 ## 文件说明
@@ -41,7 +41,7 @@ characters/huimo.html      灰漠档案
 characters/wuling.html     兀凌·韫档案
 photography.html           摄影（留白）
 merch.html                 周边（留白）
-guestbook.html             留言板（留白）
+guestbook.html             留言板（GitHub Discussions + giscus）
 links.html                 友情链接（留白）
 css/style.css              全站样式与设计 token
 css/image.css              旧版图片样式（页面已不引用，可保留）
@@ -81,10 +81,30 @@ node build.js
 
 - `photography.html`：把 `.placeholder-grid` 里的占位框换成图片卡片。
 - `merch.html`：把 `.placeholder-grid--poster` 里的占位框换成商品卡片。
-- `guestbook.html`：把 `.empty-state` 换成留言表单或第三方评论嵌入。
+- `guestbook.html`：已接入 GitHub Discussions 与 giscus，不需要再替换；安装 giscus App 后内嵌评论即可使用。
 - `links.html`：把 `.placeholder-grid` 里的占位框换成友链卡片。
 
 这些页面已经接好统一导航、页脚、页头与响应式布局，只需要替换内容区。
+
+## 留言板
+
+留言板由 GitHub Discussions 承载，讨论区地址：
+
+<https://github.com/huimo-wuling/huimo-wuling.github.io/discussions/1>
+
+页面内嵌 giscus，配置写在 `guestbook.html`：
+
+- `data-repo`：`huimo-wuling/huimo-wuling.github.io`
+- `data-repo-id`：`R_kgDOSs-a2w`
+- `data-category`：`General`
+- `data-category-id`：`DIC_kwDOSs-a284DMlQR`
+- `data-mapping="specific"`，`data-term="留言板"`
+
+**首次启用**：在 GitHub 上安装一次 giscus App 并授权本仓库：
+
+<https://github.com/apps/giscus/installations/new>
+
+安装后刷新留言板页面，内嵌评论框就会出现在页面里。没有 GitHub 账号的读者仍然可以直接阅读讨论区。
 
 ## 设计约定
 

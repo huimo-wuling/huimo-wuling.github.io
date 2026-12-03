@@ -1823,6 +1823,119 @@ body[data-page="character"] .site-header::before {
     color: var(--text-dim);
 }
 
+/* ---------- 17c. comments / guestbook ---------- */
+.comments-shell {
+    padding: 36px 34px 30px;
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(143, 185, 220, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(20, 28, 38, 0.8), rgba(10, 15, 21, 0.94));
+}
+
+.comments-head {
+    max-width: 720px;
+}
+
+.comments-kicker {
+    font-family: var(--sans);
+    font-size: 0.56rem;
+    letter-spacing: 0.28em;
+    color: var(--accent);
+}
+
+.comments-title {
+    margin-top: 10px;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--paper);
+}
+
+.comments-text {
+    margin-top: 12px;
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: var(--text-dim);
+}
+
+.comments-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.comments-setup {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border-left: 2px solid rgba(143, 185, 220, 0.55);
+    background: rgba(143, 185, 220, 0.05);
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    line-height: 1.85;
+    color: var(--text-dim);
+}
+
+.comments-setup a {
+    color: var(--accent);
+    border-bottom: 1px solid rgba(143, 185, 220, 0.35);
+}
+
+.comments-box {
+    min-height: 180px;
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px dashed var(--line-2);
+}
+
+.comments-box .giscus,
+.comments-box .giscus-frame {
+    width: 100%;
+}
+
+.comments-note {
+    margin-top: 18px;
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    line-height: 1.85;
+    color: var(--text-faint);
+}
+
+.comments-note a {
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(143, 185, 220, 0.3);
+}
+
+.comments-note a:hover {
+    color: var(--accent);
+}
+
+.comments-rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 18px;
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--text-faint);
+}
+
+.comments-rules span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comments-rules span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.75;
+}
+
 /* ---------- 18b. placeholder / empty sections ---------- */
 .placeholder-grid {
     display: grid;
@@ -2425,6 +2538,14 @@ body[data-page="character"] .site-header::before {
 @media (max-width: 620px) {
     .archive-grid {
         grid-template-columns: 1fr;
+    }
+
+    .comments-shell {
+        padding: 24px 20px;
+    }
+
+    .comments-actions .btn {
+        flex: 1;
     }
 
     .profile-card {

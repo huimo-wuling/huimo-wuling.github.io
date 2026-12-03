@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>留言板 | 昼雨暗夜</title>
-    <meta name="description" content="读者留言与交流。这里将开放一个可以留下话的地方。">
+    <meta name="description" content="《昼雨暗夜》留言板：使用 GitHub 账号留下阅读感想、提问或想说的话。">
     <meta name="theme-color" content="#080b0f">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
@@ -52,9 +52,9 @@
                     <span class="page-hero__en">MESSAGE BOARD</span>
                     <span class="rail" aria-hidden="true"></span>
                 </div>
-                <p class="page-hero__lede">读者留言与交流。这里将开放一个可以留下话的地方。</p>
+                <p class="page-hero__lede">读者留言与交流。使用 GitHub 账号登录后，可以在下方直接留言，也可以到讨论区参与回复。</p>
                 <div class="page-hero__meta">
-                    <span>COMING SOON</span>
+                    <span>GITHUB DISCUSSIONS</span>
                     <span>读者交流</span>
                 </div>
             </div>
@@ -73,17 +73,52 @@
                         <span class="station__line" aria-hidden="true"></span>
                         <span class="station__dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     </div>
-                    <p class="station__note">留言功能还在准备中。现在这里先保持空白。</p>
+                    <p class="station__note">留言由 GitHub Discussions 承载。每条留言也会出现在仓库的讨论区里，方便长期保存与回复。</p>
                 </div>
 
-                <div class="empty-state reveal">
-                    <span class="empty-state__mark">✎</span>
-                    <h3 class="empty-state__title">留言板正在准备中</h3>
-                    <p class="empty-state__text">等留言功能做好之后，这里会开放给大家。现在可以先通过 GitHub 联系我。</p>
-                    <span class="empty-state__en">GUESTBOOK · TBD</span>
+                <div class="comments-shell reveal">
+                    <div class="comments-head">
+                        <p class="comments-kicker">GUESTBOOK · POWERED BY GISCUS</p>
+                        <h3 class="comments-title">留下你想说的话</h3>
+                        <p class="comments-text">可以说说读到哪一章、喜欢哪个角色，也可以提问或留下对世界观的猜测。留言需要 GitHub 账号；没有账号也可以直接读大家的留言。</p>
+                        <div class="comments-actions">
+                            <a class="btn btn--primary" href="https://github.com/huimo-wuling/huimo-wuling.github.io/discussions/1" target="_blank" rel="noopener">在 GitHub 留言 <span class="btn__arrow">↗</span></a>
+                            <a class="btn" href="https://github.com/huimo-wuling/huimo-wuling.github.io/discussions" target="_blank" rel="noopener">浏览讨论区</a>
+                        </div>
+                    </div>
+
+                    <p class="comments-setup">留言由 giscus 接入。如果下方提示“giscus is not installed”，请先 <a href="https://github.com/apps/giscus/installations/new" target="_blank" rel="noopener">安装 giscus App</a> 并授权本仓库，然后刷新页面；也可以直接用上面的按钮到 GitHub 留言。</p>
+
+                    <div class="comments-box">
+                        <script src="https://giscus.app/client.js"
+                            data-repo="huimo-wuling/huimo-wuling.github.io"
+                            data-repo-id="R_kgDOSs-a2w"
+                            data-category="General"
+                            data-category-id="DIC_kwDOSs-a284DMlQR"
+                            data-mapping="specific"
+                            data-term="留言板"
+                            data-strict="0"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="transparent_dark"
+                            data-lang="zh-CN"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                    </div>
+
+                    <p class="comments-note">
+                        内嵌留言由 <a href="https://giscus.app/" target="_blank" rel="noopener">giscus</a> 提供，留言会保存在本仓库的 Discussions 中。
+                    </p>
                 </div>
 
-                <p class="section-note">内容准备中。</p>
+                <div class="comments-rules reveal">
+                    <span>保持友善</span>
+                    <span>尽量避免剧透</span>
+                    <span>中文 / English 都可以</span>
+                </div>
 
                 <div class="chapter-back" style="margin-top:2rem;">
                     <a class="btn" href="index.html">← 返回首页</a>
