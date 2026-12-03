@@ -8,28 +8,26 @@
 
 | 中文 | English | 说明 |
 | --- | --- | --- |
-| 故事 | Stories | 《旅途》全 31 章，序章 + 正文 |
-| 世界观 | The World | 主世界、位面、能力体系 |
-| 角色 | Characters | 灰漠、兀凌·韫 |
+| 小说 | Novel | 总览页；故事 / 世界观 / 角色都收在下面 |
 | 摄影 | Photography | 预留分区，内容待补 |
 | 周边 | Merchandise | 预留分区，内容待补 |
 | 留言板 | Message Board | GitHub Discussions + giscus |
 | 友链 | Friends | 预留分区，链接待补 |
 | 关于 | About | 项目、作者、授权、FAQ、联系 |
 
+小说页内二级导航：小说 / 故事 / 世界观 / 角色。故事、世界观、角色页都带这条子导航与「小说」面包屑。
+
 首页结构：
 
-1. Hero：作品名、英文副标、简介、开始阅读 / 进入世界观、三项统计
-2. 01 档案：故事 / 世界观 / 角色 三个入口
-3. 02 旅途：主线推荐 + 序章 / 中段 / 终章三个阅读锚点
-4. 03 世界：灵气 / 时间 / 极地三个位面
-5. 04 角色：两位核心角色
-6. 05 更多分区：摄影 / 周边 / 留言板 / 友链，其中留言板已开放
-7. 引言带 + 五列页脚
+1. Hero：作品名、英文副标、简介、开始阅读 / 进入小说、三项统计
+2. 01 小说：小说总览 + 故事 / 世界观 / 角色 三个入口
+3. 02 更多分区：摄影 / 周边 / 留言板 / 友链，其中留言板已开放
+4. 引言带 + 五列页脚
 
 ## 文件说明
 
 ```
+novel.html                 小说总览（故事 / 世界观 / 角色入口）
 index.html                 首页
 about.html                 关于 / 授权 / FAQ / 联系
 stories/index.html         章节目录（由 build.js 生成）
@@ -111,7 +109,8 @@ node build.js
 ## 设计约定
 
 - 颜色、字体、间距集中在 `css/style.css` 顶部的 `:root`。
-- 主要组件：`.hero`、`.page-hero`、`.station`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.prose`。
+- 主要组件：`.hero`、`.page-hero`、`.subnav`、`.station`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.prose`。
+- 小说相关页面共用 `.subnav` 二级导航；章节页与目录页由 `build.js` 生成同一套导航、页脚和「小说 / 故事」面包屑。
 - 断点：1024 / 980（导航折叠）/ 620。
 - 所有动效尊重 `prefers-reduced-motion`。
 - 雨幕由 `js/rain.js` 注入固定 canvas；内容层级为 1，雨幕为 0。

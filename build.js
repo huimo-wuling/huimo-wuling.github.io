@@ -126,7 +126,7 @@ function num(n) {
 
 /* ---------- shared fragments ---------- */
 
-function header(active) {
+function header() {
     return `    <header class="site-header" data-header>
         <div class="wrap header__inner">
             <a class="brand" href="../index.html">
@@ -134,9 +134,7 @@ function header(active) {
                 <span class="brand__text">昼雨暗夜<em>DAYRAIN ARCHIVE</em></span>
             </a>
             <nav class="nav" id="site-nav" data-nav aria-label="主导航">
-                <a class="nav__link${active === 'stories' ? ' is-active' : ''}" href="index.html"${active === 'stories' ? ' aria-current="page"' : ''}>故事</a>
-                <a class="nav__link" href="../world/index.html">世界观</a>
-                <a class="nav__link" href="../characters/index.html">角色</a>
+                <a class="nav__link is-active" href="../novel.html" aria-current="page">小说</a>
                 <a class="nav__link" href="../photography.html">摄影</a>
                 <a class="nav__link" href="../merch.html">周边</a>
                 <a class="nav__link" href="../guestbook.html">留言板</a>
@@ -164,11 +162,11 @@ function footer() {
                 </div>
 
                 <div class="footer__col">
-                    <p class="footer__label">档案 / Archive</p>
+                    <p class="footer__label">小说 / Novel</p>
+                    <a href="../novel.html">小说总览</a>
                     <a href="index.html">故事</a>
                     <a href="../world/index.html">世界观</a>
                     <a href="../characters/index.html">角色</a>
-                    <a href="../about.html">关于</a>
                 </div>
 
                 <div class="footer__col">
@@ -245,13 +243,15 @@ function chapterHtml(ch, prev, next, totalChars) {
     <a class="skip-link" href="#main">跳至正文</a>
     <div class="reading-progress" data-progress aria-hidden="true"></div>
 
-${header('stories')}
+${header()}
 
     <main id="main">
         <header class="chapter-head">
             <div class="chapter-head__inner">
                 <nav class="breadcrumb" aria-label="面包屑">
                     <a href="../index.html">昼雨暗夜</a>
+                    <span aria-hidden="true">/</span>
+                    <a href="../novel.html">小说</a>
                     <span aria-hidden="true">/</span>
                     <a href="index.html">故事</a>
                     <span aria-hidden="true">/</span>
@@ -325,7 +325,7 @@ const indexHtml = `<!DOCTYPE html>
 <body id="top" data-page="stories">
     <a class="skip-link" href="#main">跳至正文</a>
 
-${header('stories')}
+${header()}
 
     <main id="main">
         <section class="page-hero">
@@ -333,11 +333,11 @@ ${header('stories')}
                 <nav class="breadcrumb" aria-label="面包屑">
                     <a href="../index.html">昼雨暗夜</a>
                     <span aria-hidden="true">/</span>
-                    <a href="../index.html#archive">档案</a>
+                    <a href="../novel.html">小说</a>
                     <span aria-hidden="true">/</span>
-                    <em>旅途</em>
+                    <em>故事</em>
                 </nav>
-                <p class="page-hero__kicker">Main Story · Archive 01</p>
+                <p class="page-hero__kicker">Main Story · Novel 01</p>
                 <h1 class="page-hero__title">旅途</h1>
                 <div class="page-hero__sub">
                     <span class="page-hero__en">THE JOURNEY</span>
@@ -351,6 +351,15 @@ ${header('stories')}
                 </div>
             </div>
         </section>
+
+        <nav class="subnav" aria-label="小说导航">
+            <div class="wrap subnav__inner">
+                <a href="../novel.html">小说</a>
+                <a class="is-active" href="index.html" aria-current="page">故事</a>
+                <a href="../world/index.html">世界观</a>
+                <a href="../characters/index.html">角色</a>
+            </div>
+        </nav>
 
         <section class="section section--tight">
             <div class="wrap">
