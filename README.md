@@ -1,0 +1,110 @@
+# 昼雨暗夜 · Worldbuilding Archive
+
+一个原创世界观与长篇故事的静态站点。结构参考了「作品档案 / 分区导航 / 站台式标题 / 卡片索引」的个人作品站做法，但保留了原来的雨夜、深蓝与长文阅读气质。
+
+## 信息架构
+
+主导航：
+
+| 中文 | English | 说明 |
+| --- | --- | --- |
+| 故事 | Stories | 《旅途》全 31 章，序章 + 正文 |
+| 世界观 | The World | 主世界、位面、能力体系 |
+| 角色 | Characters | 灰漠、兀凌·韫 |
+| 摄影 | Photography | 预留分区，内容待补 |
+| 周边 | Merchandise | 预留分区，内容待补 |
+| 留言板 | Message Board | 预留分区，功能待补 |
+| 友链 | Friends | 预留分区，链接待补 |
+| 关于 | About | 项目、作者、授权、FAQ、联系 |
+
+首页结构：
+
+1. Hero：作品名、英文副标、简介、开始阅读 / 进入世界观、三项统计
+2. 01 档案：故事 / 世界观 / 角色 三个入口
+3. 02 旅途：主线推荐 + 序章 / 中段 / 终章三个阅读锚点
+4. 03 世界：灵气 / 时间 / 极地三个位面
+5. 04 角色：两位核心角色
+6. 05 更多分区：摄影 / 周边 / 留言板 / 友链，目前留白
+7. 引言带 + 五列页脚
+
+## 文件说明
+
+```
+index.html                 首页
+about.html                 关于 / 授权 / FAQ / 联系
+stories/index.html         章节目录（由 build.js 生成）
+stories/chapter-*.html     章节正文（由 build.js 生成）
+world/index.html           世界观索引
+world/lore.html            世界设定长文 + 侧边目录
+characters/index.html      角色索引
+characters/huimo.html      灰漠档案
+characters/wuling.html     兀凌·韫档案
+photography.html           摄影（留白）
+merch.html                 周边（留白）
+guestbook.html             留言板（留白）
+links.html                 友情链接（留白）
+css/style.css              全站样式与设计 token
+css/image.css              旧版图片样式（页面已不引用，可保留）
+js/rain.js                 背景雨幕 canvas
+js/site.js                 移动端导航 / 滚动入场 / 阅读进度 / 目录高亮
+build.js                   从 小说.txt 生成章节页与章节目录
+favicon.svg                站点图标
+images/                    原图与优化后的 WebP
+```
+
+## 如何更新正文
+
+编辑根目录的 `小说.txt`，按原来的格式写：
+
+```
+旅途 序章:回忆（1）
+正文……
+
+旅途 第一章:离离
+正文……
+
+旅途 第二十九章:璀璨的来信
+正文……
+```
+
+然后在项目根目录运行：
+
+```bash
+node build.js
+```
+
+会重新生成 `stories/chapter-*.html` 和 `stories/index.html`。章节页的上一章 / 下一章、字数、阅读时间、目录分组都会自动更新。
+
+> 注意：`build.js` 会覆盖 `stories/` 下的章节页与目录页。若要手改章节模板，请改 `build.js` 里的模板，不要直接改生成后的 HTML。
+
+## 如何填充预留分区
+
+- `photography.html`：把 `.placeholder-grid` 里的占位框换成图片卡片。
+- `merch.html`：把 `.placeholder-grid--poster` 里的占位框换成商品卡片。
+- `guestbook.html`：把 `.empty-state` 换成留言表单或第三方评论嵌入。
+- `links.html`：把 `.placeholder-grid` 里的占位框换成友链卡片。
+
+这些页面已经接好统一导航、页脚、页头与响应式布局，只需要替换内容区。
+
+## 设计约定
+
+- 颜色、字体、间距集中在 `css/style.css` 顶部的 `:root`。
+- 主要组件：`.hero`、`.page-hero`、`.station`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.prose`。
+- 断点：1024 / 980（导航折叠）/ 620。
+- 所有动效尊重 `prefers-reduced-motion`。
+- 雨幕由 `js/rain.js` 注入固定 canvas；内容层级为 1，雨幕为 0。
+- 图片已转为 WebP（约 80–190 KB/张）；原图保留在 `images/` 方便再导出。
+
+## 本地预览
+
+```bash
+# 任选其一
+python -m http.server 8099
+npx serve .
+```
+
+然后打开 `http://127.0.0.1:8099/`。不要直接双击 `index.html`，`file://` 下部分相对路径与脚本行为会不一致。
+
+## 部署
+
+这是纯静态站点，直接把本目录内容推到 `huimo-wuling/huimo-wuling.github.io` 的默认分支即可，GitHub Pages 会自动发布。

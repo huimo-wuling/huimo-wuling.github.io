@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="7" fill="#0c1117"/>
+  <rect x="5.5" y="5.5" width="53" height="53" fill="none" stroke="#8fb9dc" stroke-opacity="0.55"/>
+  <text x="32" y="45" text-anchor="middle" font-family="'Noto Serif SC','Songti SC',serif" font-size="35" fill="#eef3f8">昼</text>
+</svg>
