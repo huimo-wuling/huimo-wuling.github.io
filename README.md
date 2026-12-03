@@ -105,6 +105,26 @@ npx serve .
 
 然后打开 `http://127.0.0.1:8099/`。不要直接双击 `index.html`，`file://` 下部分相对路径与脚本行为会不一致。
 
+## 同步到 Git
+
+这个目录现在是一个 git 仓库，remote 指向 `huimo-wuling/huimo-wuling.github.io`，默认分支 `main`。每次改完可以：
+
+```bash
+git add -A
+git commit -m "描述这次改动"
+git push
+```
+
+或者直接用仓库里的脚本：
+
+```powershell
+.\sync.ps1 -Message "描述这次改动"
+```
+
+脚本会自动 `git add -A`、提交并推送；没有改动时会直接退出。凭据由 Windows 凭据管理器保存，通常不需要重复登录。
+
+> 如果改了 `小说.txt`，先运行 `node build.js`，再同步。
+
 ## 部署
 
 这是纯静态站点，直接把本目录内容推到 `huimo-wuling/huimo-wuling.github.io` 的默认分支即可，GitHub Pages 会自动发布。
