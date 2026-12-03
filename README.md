@@ -100,11 +100,13 @@ node build.js
 - `data-category-id`：`DIC_kwDOSs-a284DMlQR`
 - `data-mapping="specific"`，`data-term="留言板"`
 
-**首次启用**：在 GitHub 上安装一次 giscus App 并授权本仓库：
+**当前状态**：giscus App 已安装并授权本仓库，内嵌评论已启用。页面会从 `discussion.totalCommentCount` 读取「共 N 条留言」，并在 giscus 加载成功后自动隐藏 fallback。
+
+如果以后更换仓库或重新部署，需要重新安装并授权：
 
 <https://github.com/apps/giscus/installations/new>
 
-安装后刷新留言板页面，内嵌评论框就会出现在页面里。没有 GitHub 账号的读者仍然可以直接阅读讨论区。
+没有 GitHub 账号的读者仍然可以直接阅读讨论区；发表评论需要 GitHub 登录。
 
 ## 设计约定
 
