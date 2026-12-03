@@ -95,7 +95,12 @@
                                     var payload = event.data;
                                     if (!payload || !payload.giscus) return;
                                     if (payload.giscus.error) return;
-                                    if (typeof payload.giscus.totalCommentCount !== 'number') return;
+
+                                    var total = payload.giscus.totalCommentCount;
+                                    if (typeof total !== 'number' && payload.giscus.discussion) {
+                                        total = payload.giscus.discussion.totalCommentCount;
+                                    }
+                                    if (typeof total !== 'number') return;
 
                                     var embed = document.querySelector('[data-giscus-embed]');
                                     var fallback = document.querySelector('[data-giscus-fallback]');
@@ -103,8 +108,8 @@
                                     if (fallback) fallback.hidden = true;
 
                                     var count = document.querySelector('[data-comment-count]');
-                                    if (count && typeof payload.giscus.totalCommentCount === 'number') {
-                                        count.textContent = '共 ' + payload.giscus.totalCommentCount + ' 条留言';
+                                    if (count) {
+                                        count.textContent = '共 ' + total + ' 条留言';
                                     }
 
                                     window.setTimeout(function () {
@@ -121,7 +126,7 @@
                             data-mapping="specific"
                             data-term="留言板"
                             data-strict="0"
-                            data-reactions-enabled="1"
+                            data-reactions-enabled="0"
                             data-emit-metadata="1"
                             data-input-position="bottom"
                             data-theme="transparent_dark"
