@@ -24,9 +24,9 @@
 首页结构：
 
 1. Hero：只保留「昼雨暗夜——灰漠和兀凌的旅程」
-2. 目录：按顺序给出各板块入口——01 设定 / 02 小说 / 03 毛五 / 04 周边 / 05 留言板 / 06 友链 / 07 关于
+2. 目录：7 个板块入口，每个入口带一张对应页面预览图——01 设定 / 02 小说 / 03 毛五 / 04 周边 / 05 留言板 / 06 友链 / 07 关于
 
-首页不再展开设定或小说的具体内容，只做入口索引；详细内容放在各自的板块页。
+首页预览图在 `images/previews/`，是各板块首屏截图。首页不再展开设定或小说的具体内容，只做带预览的入口索引；详细内容放在各自的板块页。
 
 ## 文件说明
 
@@ -53,6 +53,7 @@ js/site.js                 移动端导航 / 滚动入场 / 阅读进度 / 照�
 build.js                   从 小说.txt 生成章节页与章节目录
 favicon.svg                站点图标
 images/maowu/              毛五照片：全图 WebP + thumbs/ 缩略图
+images/previews/           首页各板块预览图（1200×750 WebP）
 images/                    其它原图与优化后的 WebP
 ```
 
@@ -127,7 +128,7 @@ node build.js
 ## 设计约定
 
 - 颜色、字体、间距集中在 `css/style.css` 顶部的 `:root`。
-- 主要组件：`.hero`、`.page-hero`、`.subnav`、`.station`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.novel-strip`、`.photo-grid`、`.photo-dialog`、`.prose`。
+- 主要组件：`.hero`、`.page-hero`、`.subnav`、`.station`、`.preview-grid`、`.preview-card`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.novel-strip`、`.photo-grid`、`.photo-dialog`、`.prose`。
 - 设定页共用「设定 / 世界观 / 角色」二级导航；小说页共用「小说 / 故事」二级导航。章节页与目录页由 `build.js` 生成同一套导航、页脚和「小说 / 故事」面包屑。
 - 断点：1024 / 980（导航折叠）/ 620。
 - 所有动效尊重 `prefers-reduced-motion`。
