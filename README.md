@@ -1,6 +1,6 @@
 # 昼雨暗夜 · Worldbuilding Archive
 
-一个原创世界观与长篇故事的静态站点。结构参考了「作品档案 / 分区导航 / 站台式标题 / 卡片索引」的个人作品站做法，但保留了原来的雨夜、深蓝与长文阅读气质。
+一个以设定为主体的原创世界档案站点。首页先介绍设定，再放小说《旅途》，然后是毛五照片与其它分区。
 
 ## 信息架构
 
@@ -8,46 +8,54 @@
 
 | 中文 | English | 说明 |
 | --- | --- | --- |
-| 小说 | Novel | 总览页；故事 / 世界观 / 角色都收在下面 |
-| 摄影 | Photography | 预留分区，内容待补 |
+| 设定 | Setting | 站点主体：世界观 / 位面 / 角色 |
+| 小说 | Novel | 《旅途》与章节 |
+| 毛五 | Maowu | 14 张出毛照片 |
 | 周边 | Merchandise | 预留分区，内容待补 |
 | 留言板 | Message Board | GitHub Discussions + giscus |
 | 友链 | Friends | 预留分区，链接待补 |
 | 关于 | About | 项目、作者、授权、FAQ、联系 |
 
-小说页内二级导航：小说 / 故事 / 世界观 / 角色。故事、世界观、角色页都带这条子导航与「小说」面包屑。
+二级导航：
+
+- 设定页：设定 / 世界观 / 角色
+- 小说页：小说 / 故事
 
 首页结构：
 
-1. Hero：作品名、英文副标、简介、开始阅读 / 进入小说、三项统计
-2. 01 小说：小说总览 + 故事 / 世界观 / 角色 三个入口
-3. 02 更多分区：摄影 / 周边 / 留言板 / 友链，其中留言板已开放
-4. 引言带 + 五列页脚
+1. Hero：作品名、英文副标、简介、进入设定 / 阅读小说、三项统计
+2. 01 设定：设定总览 + 世界观 / 位面 / 角色 三个入口
+3. 02 小说：紧凑的《旅途》入口
+4. 03 毛五：四张照片预览 + 完整 14 张入口
+5. 04 更多分区：周边 / 留言板 / 友链
+6. 引言带 + 五列页脚
 
 ## 文件说明
 
 ```
-novel.html                 小说总览（故事 / 世界观 / 角色入口）
-index.html                 首页
+index.html                 首页（设定 / 小说 / 毛五 / 更多）
+novel.html                 小说总览（故事 + 阅读路径）
 about.html                 关于 / 授权 / FAQ / 联系
 stories/index.html         章节目录（由 build.js 生成）
 stories/chapter-*.html     章节正文（由 build.js 生成）
-world/index.html           世界观索引
+world/index.html           设定总览（核心设定 / 位面 / 角色）
 world/lore.html            世界设定长文 + 侧边目录
 characters/index.html      角色索引
 characters/huimo.html      灰漠档案
 characters/wuling.html     兀凌·韫档案
-photography.html           摄影（留白）
+maowu.html                 毛五照片（14 张 + lightbox）
+photography.html           旧「摄影」地址，重定向到 maowu.html
 merch.html                 周边（留白）
 guestbook.html             留言板（GitHub Discussions + giscus）
 links.html                 友情链接（留白）
 css/style.css              全站样式与设计 token
 css/image.css              旧版图片样式（页面已不引用，可保留）
 js/rain.js                 背景雨幕 canvas
-js/site.js                 移动端导航 / 滚动入场 / 阅读进度 / 目录高亮
+js/site.js                 移动端导航 / 滚动入场 / 阅读进度 / 照片 lightbox
 build.js                   从 小说.txt 生成章节页与章节目录
 favicon.svg                站点图标
-images/                    原图与优化后的 WebP
+images/maowu/              毛五照片：全图 WebP + thumbs/ 缩略图
+images/                    其它原图与优化后的 WebP
 ```
 
 ## 如何更新正文
@@ -75,12 +83,22 @@ node build.js
 
 > 注意：`build.js` 会覆盖 `stories/` 下的章节页与目录页。若要手改章节模板，请改 `build.js` 里的模板，不要直接改生成后的 HTML。
 
+## 毛五照片
+
+`maowu.html` 已放入 14 张出毛照片：
+
+- 全图：`images/maowu/*.webp`（长边 2200）
+- 缩略图：`images/maowu/thumbs/*.webp`（长边 900）
+- 页面使用 masonry 网格；点击照片打开 `#photo-dialog` lightbox。
+
+新增照片时，生成同规格的全图与缩略图，然后在 `.photo-grid` 里复制一个 `.photo-card` 按钮，更新 `data-full`、`data-caption` 和 `img` 的尺寸即可。
+
 ## 如何填充预留分区
 
-- `photography.html`：把 `.placeholder-grid` 里的占位框换成图片卡片。
 - `merch.html`：把 `.placeholder-grid--poster` 里的占位框换成商品卡片。
-- `guestbook.html`：已接入 GitHub Discussions 与 giscus，不需要再替换；安装 giscus App 后内嵌评论即可使用。
+- `guestbook.html`：已接入 GitHub Discussions 与 giscus，内嵌评论已启用。
 - `links.html`：把 `.placeholder-grid` 里的占位框换成友链卡片。
+- `photography.html`：旧地址，已重定向到 `maowu.html`。
 
 这些页面已经接好统一导航、页脚、页头与响应式布局，只需要替换内容区。
 
@@ -109,12 +127,12 @@ node build.js
 ## 设计约定
 
 - 颜色、字体、间距集中在 `css/style.css` 顶部的 `:root`。
-- 主要组件：`.hero`、`.page-hero`、`.subnav`、`.station`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.prose`。
-- 小说相关页面共用 `.subnav` 二级导航；章节页与目录页由 `build.js` 生成同一套导航、页脚和「小说 / 故事」面包屑。
+- 主要组件：`.hero`、`.page-hero`、`.subnav`、`.station`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.novel-strip`、`.photo-grid`、`.photo-dialog`、`.prose`。
+- 设定页共用「设定 / 世界观 / 角色」二级导航；小说页共用「小说 / 故事」二级导航。章节页与目录页由 `build.js` 生成同一套导航、页脚和「小说 / 故事」面包屑。
 - 断点：1024 / 980（导航折叠）/ 620。
 - 所有动效尊重 `prefers-reduced-motion`。
 - 雨幕由 `js/rain.js` 注入固定 canvas；内容层级为 1，雨幕为 0。
-- 图片已转为 WebP（约 80–190 KB/张）；原图保留在 `images/` 方便再导出。
+- 图片已转为 WebP；毛五照片全图长边 2200、缩略图长边 900，原图保留在 E 盘源目录，不进入仓库。
 
 ## 本地预览
 
