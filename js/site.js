@@ -194,4 +194,48 @@
             });
         });
     }
+
+    /* ---------- copy social IDs ---------- */
+    var copyButtons = Array.prototype.slice.call(doc.querySelectorAll('[data-copy]'));
+
+    copyButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var value = button.getAttribute('data-copy');
+            var label = button.querySelector('[data-copy-label]');
+            if (!value) return;
+
+            function done() {
+                button.classList.add('is-copied');
+                if (label) {
+                    if (!label.getAttribute('data-original')) {
+                        label.setAttribute('data-original', label.textContent);
+                    }
+                    label.textContent = '已复制';
+                }
+                window.setTimeout(function () {
+                    button.classList.remove('is-copied');
+                    if (label) label.textContent = label.getAttribute('data-original') || '点击复制微信号';
+                }, 1800);
+            }
+
+            function fallback() {
+                var area = doc.createElement('textarea');
+                area.value = value;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                doc.body.appendChild(area);
+                area.select();
+                try { doc.execCommand('copy'); } catch (error) { /* noop */ }
+                doc.body.removeChild(area);
+                done();
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(value).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        });
+    });
 })();

@@ -9,6 +9,15 @@
 - 全站 canonical、`sitemap.xml`、`robots.txt` 都使用正式域名。
 - 旧 `huimo-wuling.github.io` 页面保留 canonical 指向新域名，旧链接不会立刻失效。
 
+## 社交
+
+- QQ：3592378399
+- 微信：zjq18763527961
+- Bilibili：<https://space.bilibili.com/39091683162>
+- 抖音：97015833820
+
+链接同时出现在「关于 → 联系」和全站页脚；微信号卡片点击可复制。
+
 ## 信息架构
 
 主导航：

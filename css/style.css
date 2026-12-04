@@ -1007,6 +1007,20 @@ body[data-page="character"] .site-header::before {
     transition: transform 0.6s var(--ease), border-color 0.4s var(--ease);
 }
 
+button.entry-card {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.entry-card.is-copied {
+    border-color: var(--accent);
+}
+
 .entry-card:hover {
     transform: translateY(-6px);
     border-color: var(--line-2);
@@ -2760,6 +2774,28 @@ body[data-page="character"] .site-header::before {
     font-size: 0.86rem;
     line-height: 1.9;
     color: var(--text-faint);
+}
+
+.footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+}
+
+.footer__social a,
+.footer__social span {
+    color: var(--text-faint);
+}
+
+.footer__social a:hover {
+    color: var(--accent-strong);
 }
 
 .footer__label {
