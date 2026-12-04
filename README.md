@@ -17,9 +17,8 @@
 | --- | --- | --- |
 | 设定 | Setting | 站点主体：世界观 / 位面 / 角色 |
 | 小说 | Novel | 《旅途》与章节 |
-| 稿件 | Commission | 插画、贺图、题字与主视觉 |
 | 毛五 | Maowu | 14 张出毛照片 |
-| 周边 | Merchandise | 预留分区，内容待补 |
+| 稿件及周边 | Commission & Merchandise | 6 件稿件 + 周边陈列 |
 | 留言板 | Message Board | GitHub Discussions + giscus |
 | 友链 | Friends | 预留分区，链接待补 |
 | 关于 | About | 项目、作者、授权、FAQ、联系 |
@@ -32,19 +31,19 @@
 首页结构：
 
 1. Hero：只保留「昼雨暗夜——灰漠和兀凌的旅程」
-2. 探索：8 个板块入口，4 列竖版预览卡——设定 / 小说 / 稿件 / 毛五 / 周边 / 留言板 / 友链 / 关于
+2. 探索：8 个板块入口，4 列竖版预览卡——设定 / 角色 / 小说 / 毛五 / 稿件及周边 / 留言板 / 友链 / 关于
 
 首页预览图在 `images/previews/`，统一为 880×1000 竖版。首页不再展开设定或小说的具体内容，只做带预览的入口索引；详细内容放在各自的板块页。
 
 ## 文件说明
 
 ```
-index.html                 首页（设定 / 小说 / 稿件 / 毛五 / 更多）
+index.html                 首页（设定 / 角色 / 小说 / 毛五 / 稿件及周边 / 更多）
 CNAME                      自定义域名 huimo-wuling.space
 sitemap.xml                正式域名的页面索引
 robots.txt                 搜索引擎规则与 sitemap 地址
 novel.html                 小说总览（故事 + 阅读路径）
-works.html                 稿件（5 件作品 + 描述 + lightbox）
+works.html                 稿件及周边（6 件作品 + 描述 + lightbox + 周边陈列）
 about.html                 关于 / 授权 / FAQ / 联系
 stories/index.html         章节目录（由 build.js 生成）
 stories/chapter-*.html     章节正文（由 build.js 生成）
@@ -55,7 +54,7 @@ characters/huimo.html      灰漠档案
 characters/wuling.html     兀凌·韫档案
 maowu.html                 毛五照片（14 张 + lightbox）
 photography.html           旧「摄影」地址，重定向到 maowu.html
-merch.html                 周边（留白）
+merch.html                 旧「周边」地址，重定向到 works.html
 guestbook.html             留言板（GitHub Discussions + giscus）
 links.html                 友情链接（留白）
 css/style.css              全站样式与设计 token
