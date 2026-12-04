@@ -136,6 +136,7 @@ function header() {
             <nav class="nav" id="site-nav" data-nav aria-label="主导航">
                 <a class="nav__link" href="../world/index.html">设定</a>
                 <a class="nav__link is-active" href="../novel.html" aria-current="page">小说</a>
+                <a class="nav__link" href="../works.html">稿件</a>
                 <a class="nav__link" href="../maowu.html">毛五</a>
                 <a class="nav__link" href="../merch.html">周边</a>
                 <a class="nav__link" href="../guestbook.html">留言板</a>
@@ -180,6 +181,7 @@ function footer() {
 
                 <div class="footer__col">
                     <p class="footer__label">分区 / Sections</p>
+                    <a href="../works.html">稿件</a>
                     <a href="../maowu.html">毛五</a>
                     <a href="../merch.html">周边</a>
                     <a href="../guestbook.html">留言板</a>
@@ -235,6 +237,7 @@ function chapterHtml(ch, prev, next, totalChars) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${label}：${escapeHtml(ch.title)} | 昼雨暗夜</title>
     <meta name="description" content="${escapeHtml(excerpt(ch, 70))}">
+    <link rel="canonical" href="https://huimo-wuling.space/stories/${getFile(ch)}">
     <meta name="theme-color" content="#080b0f">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
@@ -318,6 +321,7 @@ const indexHtml = `<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>旅途 | 昼雨暗夜</title>
     <meta name="description" content="《旅途》章节目录：序章与第一至第二十九章，全篇已完结。">
+    <link rel="canonical" href="https://huimo-wuling.space/stories/">
     <meta name="theme-color" content="#080b0f">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
