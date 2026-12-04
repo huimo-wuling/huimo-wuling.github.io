@@ -2,6 +2,13 @@
 
 一个以设定为主体的原创世界档案站点。首页先介绍设定，再放小说《旅途》，然后是毛五照片与其它分区。
 
+## 域名
+
+- 正式域名：<https://huimo-wuling.space>
+- 根目录 `CNAME` 指向该域名；`www` 通过 DNS CNAME 指向 `huimo-wuling.github.io`，并由 GitHub Pages 301 到裸域名。
+- 全站 canonical、`sitemap.xml`、`robots.txt` 都使用正式域名。
+- 旧 `huimo-wuling.github.io` 页面保留 canonical 指向新域名，旧链接不会立刻失效。
+
 ## 信息架构
 
 主导航：
@@ -32,6 +39,9 @@
 
 ```
 index.html                 首页（设定 / 小说 / 毛五 / 更多）
+CNAME                      自定义域名 huimo-wuling.space
+sitemap.xml                正式域名的页面索引
+robots.txt                 搜索引擎规则与 sitemap 地址
 novel.html                 小说总览（故事 + 阅读路径）
 about.html                 关于 / 授权 / FAQ / 联系
 stories/index.html         章节目录（由 build.js 生成）
