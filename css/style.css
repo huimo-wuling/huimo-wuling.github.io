@@ -625,6 +625,28 @@ body[data-page="character"] .site-header::before {
     background: linear-gradient(180deg, var(--accent), transparent);
 }
 
+/* minimal homepage cover */
+.hero--index {
+    min-height: 88svh;
+    align-items: center;
+}
+
+.hero--index .hero__inner {
+    padding-bottom: 72px;
+}
+
+.hero__tagline {
+    margin-top: 20px;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    letter-spacing: 0.16em;
+    color: var(--text);
+}
+
+.hero__tagline span {
+    color: var(--accent);
+    margin-right: 0.5em;
+}
+
 /* ---------- 7. buttons ---------- */
 .btn {
     display: inline-flex;
@@ -749,6 +771,75 @@ body[data-page="character"] .site-header::before {
     max-width: 620px;
     font-size: 0.92rem;
     color: var(--text-dim);
+}
+
+/* ---------- 8b. homepage index ---------- */
+.index-list {
+    border-top: 1px solid var(--line);
+}
+
+.index-row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto 34px;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 8px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.3s var(--ease), padding 0.3s var(--ease);
+}
+
+.index-row:hover {
+    padding-left: 18px;
+    padding-right: 18px;
+    background: rgba(143, 185, 220, 0.05);
+}
+
+.index-row__no {
+    font-family: var(--latin);
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+}
+
+.index-row__main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.index-row__title {
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    color: var(--paper);
+}
+
+.index-row__en {
+    font-family: var(--sans);
+    font-size: 0.56rem;
+    letter-spacing: 0.28em;
+    color: var(--accent);
+}
+
+.index-row__meta {
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--text-faint);
+    text-align: right;
+}
+
+.index-row__arrow {
+    font-size: 1rem;
+    color: var(--accent);
+    text-align: right;
+    transition: transform 0.3s var(--ease);
+}
+
+.index-row:hover .index-row__arrow {
+    transform: translateX(5px);
 }
 
 /* ---------- 9. archive entry cards ---------- */
@@ -2816,6 +2907,16 @@ body[data-page="character"] .site-header::before {
 
     .photo-preview {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .index-row {
+        grid-template-columns: 38px minmax(0, 1fr) 28px;
+        gap: 14px;
+        padding: 18px 4px;
+    }
+
+    .index-row__meta {
+        display: none;
     }
 
     .lore-layout {
