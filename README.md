@@ -93,6 +93,8 @@ node build.js
 
 新增照片时，生成同规格的全图与缩略图，然后在 `.photo-grid` 里复制一个 `.photo-card` 按钮，更新 `data-full`、`data-caption` 和 `img` 的尺寸即可。
 
+> 照片文件名以 `_` 开头。仓库根目录的 `.nojekyll` 用于让 GitHub Pages 直接提供这些文件；不要删除它，否则照片会 404。
+
 ## 如何填充预留分区
 
 - `merch.html`：把 `.placeholder-grid--poster` 里的占位框换成商品卡片。
