@@ -18,7 +18,7 @@
 | 设定 | Setting | 站点主体：世界观 / 位面 / 角色 |
 | 小说 | Novel | 《旅途》与章节 |
 | 毛五 | Maowu | 14 张出毛照片 |
-| 稿件及周边 | Commission & Merchandise | 6 件稿件 + 周边陈列 |
+| 稿件及周边 | Commission & Merchandise | 4 件稿件 + 周边陈列 |
 | 留言板 | Message Board | GitHub Discussions + giscus |
 | 友链 | Friends | 预留分区，链接待补 |
 | 关于 | About | 项目、作者、授权、FAQ、联系 |
@@ -43,7 +43,7 @@ CNAME                      自定义域名 huimo-wuling.space
 sitemap.xml                正式域名的页面索引
 robots.txt                 搜索引擎规则与 sitemap 地址
 novel.html                 小说总览（故事 + 阅读路径）
-works.html                 稿件及周边（6 件作品 + 描述 + lightbox + 周边陈列）
+works.html                 稿件及周边（4 件作品 + 描述 + lightbox + 周边陈列）
 about.html                 关于 / 授权 / FAQ / 联系
 stories/index.html         章节目录（由 build.js 生成）
 stories/chapter-*.html     章节正文（由 build.js 生成）
@@ -64,7 +64,8 @@ js/site.js                 移动端导航 / 滚动入场 / 阅读进度 / 照�
 build.js                   从 小说.txt 生成章节页与章节目录
 favicon.svg                站点图标
 images/maowu/              毛五照片：全图 WebP + thumbs/ 缩略图
-images/works/              稿件作品：5 张优化后的 WebP
+images/works/              稿件作品：4 张优化后的 WebP
+images/decor/              两张签名：全站固定装饰（透明 WebP）
 images/previews/           首页各板块预览图（880×1000 竖版 WebP）
 images/                    其它原图与优化后的 WebP
 ```
@@ -142,6 +143,7 @@ node build.js
 - 颜色、字体、间距集中在 `css/style.css` 顶部的 `:root`。
 - 主要组件：`.hero`、`.page-hero`、`.subnav`、`.station`、`.preview-grid`、`.preview-card`、`.works-grid`、`.work-card`、`.entry-card`、`.archive-card`、`.profile-card`、`.chapter-card`、`.novel-strip`、`.photo-grid`、`.photo-dialog`、`.prose`。
 - 设定页共用「设定 / 世界观 / 角色」二级导航；小说页共用「小说 / 故事」二级导航。章节页与目录页由 `build.js` 生成同一套导航、页脚和「小说 / 故事」面包屑。
+- 两张签名图（`images/decor/`）由 `js/site.js` 注入 `.site-decor`，作为全站固定背景装饰；稿件页不再列出它们。
 - 断点：1024 / 980（导航折叠）/ 620。
 - 所有动效尊重 `prefers-reduced-motion`。
 - 雨幕由 `js/rain.js` 注入固定 canvas；内容层级为 1，雨幕为 0。

@@ -14,6 +14,13 @@
 
     root.classList.add('js');
 
+    /* ---------- signature decorations ---------- */
+    var decor = doc.createElement('div');
+    decor.className = 'site-decor';
+    decor.setAttribute('aria-hidden', 'true');
+    decor.innerHTML = '<span class="site-decor__mark site-decor__mark--blue"></span><span class="site-decor__mark site-decor__mark--huimo"></span>';
+    doc.body.appendChild(decor);
+
     /* ---------- header scroll state ---------- */
     var header = doc.querySelector('[data-header]');
     var progress = doc.querySelector('[data-progress]');

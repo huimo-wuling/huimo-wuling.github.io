@@ -165,6 +165,45 @@ main,
     z-index: 1;
 }
 
+/* signature decorations: fixed, faint, behind content */
+.site-decor {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.site-decor__mark {
+    position: absolute;
+    display: block;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.11;
+    mix-blend-mode: screen;
+    filter: saturate(1.15);
+}
+
+.site-decor__mark--blue {
+    top: 6%;
+    right: -12%;
+    width: min(46vw, 720px);
+    aspect-ratio: 1;
+    background-image: url("../images/decor/signature-blue.webp");
+    transform: rotate(8deg);
+}
+
+.site-decor__mark--huimo {
+    bottom: 2%;
+    left: -10%;
+    width: min(38vw, 560px);
+    aspect-ratio: 1;
+    background-image: url("../images/decor/signature-huimo.webp");
+    opacity: 0.08;
+    transform: rotate(-7deg);
+}
+
 /* ---------- 4. layout primitives ---------- */
 .wrap {
     width: min(calc(100% - 48px), var(--wrap));
@@ -3094,6 +3133,18 @@ body[data-page="character"] .site-header::before {
 
     .works-grid {
         columns: 1;
+    }
+
+    .site-decor__mark--blue {
+        width: 76vw;
+        right: -30%;
+        opacity: 0.07;
+    }
+
+    .site-decor__mark--huimo {
+        width: 64vw;
+        left: -22%;
+        opacity: 0.055;
     }
 
     .preview-grid {
