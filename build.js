@@ -135,13 +135,14 @@ function header() {
             </a>
             <nav class="nav" id="site-nav" data-nav aria-label="主导航">
                 <a class="nav__link" href="../world/index.html">设定</a>
+                <a class="nav__link" href="../characters/index.html">角色</a>
                 <a class="nav__link is-active" href="../novel.html" aria-current="page">小说</a>
                 <a class="nav__link" href="../maowu.html">毛五</a>
                 <a class="nav__link" href="../works.html">稿件及周边</a>
                 <a class="nav__link" href="../guestbook.html">留言板</a>
                 <a class="nav__link" href="../links.html">友链</a>
                 <a class="nav__link" href="../about.html">关于</a>
-                <a class="nav__cta" href="../world/index.html">进入设定</a>
+                <a class="nav__cta" href="../index.html#explore" data-search>搜索</a>
             </nav>
             <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
                 <span></span>
@@ -292,6 +293,7 @@ ${navCard(next, 'next')}
 ${footer()}
 
     <script src="../js/rain.js"></script>
+    <script src="../js/chapters.js"></script>
     <script src="../js/site.js"></script>
 </body>
 </html>
@@ -447,6 +449,7 @@ ${mainCards}
 ${footer()}
 
     <script src="../js/rain.js"></script>
+    <script src="../js/chapters.js"></script>
     <script src="../js/site.js"></script>
 </body>
 </html>
@@ -455,6 +458,8 @@ ${footer()}
 /* ---------- write ---------- */
 
 const files = chapters.map(getFile);
+const searchEntries = chapters.map(ch => [getLabel(ch) + ' · ' + ch.title, 'stories/' + getFile(ch)]);
+fs.writeFileSync('js/chapters.js', '// 由 build.js 生成\nwindow.dayrainChapters = ' + JSON.stringify(searchEntries, null, 2) + ';\n');
 for (let i = 0; i < chapters.length; i++) {
     const prev = i > 0 ? chapters[i - 1] : null;
     const next = i < chapters.length - 1 ? chapters[i + 1] : null;

@@ -22,13 +22,14 @@
             </a>
             <nav class="nav" id="site-nav" data-nav aria-label="主导航">
                 <a class="nav__link" href="world/index.html">设定</a>
+                <a class="nav__link" href="characters/index.html">角色</a>
                 <a class="nav__link" href="novel.html">小说</a>
                 <a class="nav__link" href="maowu.html">毛五</a>
                 <a class="nav__link" href="works.html">稿件及周边</a>
                 <a class="nav__link" href="guestbook.html">留言板</a>
                 <a class="nav__link" href="links.html">友链</a>
                 <a class="nav__link" href="about.html">关于</a>
-                <a class="nav__cta" href="world/index.html">进入设定</a>
+                <a class="nav__cta" href="index.html#explore" data-search>搜索</a>
             </nav>
             <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
                 <span></span>
@@ -51,56 +52,79 @@
                     <span class="rail" aria-hidden="true"></span>
                 </div>
                 <p class="hero__tagline"><span>——</span>灰漠和兀凌的旅程</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="#explore">探索档案 <span aria-hidden="true">↓</span></a>
+                    <a class="btn" href="stories/chapter-00.html">从序章读起 <span aria-hidden="true">→</span></a>
+                </div>
             </div>
 
             <span class="hero__scroll" aria-hidden="true">SCROLL</span>
         </section>
 
-        <section class="section" id="explore">
-            <div class="wrap">
-                <div class="station reveal">
-                    <div class="station__title-row">
-                        <h2 class="station__cn">探索</h2>
-                    </div>
-                    <div class="station__meta">
-                        <span class="station__bar" aria-hidden="true"></span>
-                        <span class="station__en">EXPLORE</span>
-                        <span class="station__line" aria-hidden="true"></span>
-                        <span class="station__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="wrap archive-tour">
+            <section class="archive-tour__spread reveal" id="explore">
+                <div class="archive-tour__text">
+                    <div class="hero__kicker">01　/　WORLD & CHARACTERS</div>
+                    <h2>世界与角色</h2>
+                    <p>在人类与兽人共存的世界里，灰漠能让时间倒流，兀凌则继承了极地位面的力量。</p>
+                    <div class="archive-tour__links">
+                        <a href="world/index.html">世界设定 <span aria-hidden="true">↗</span></a>
+                        <a href="world/lore.html#planes">位面档案 <span aria-hidden="true">↗</span></a>
+                        <a href="characters/index.html">全部角色 <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-
-                <div class="preview-grid reveal">
-                    <a class="preview-card" href="world/index.html">
+                <div class="archive-tour__media">
+                    <a class="preview-card" href="characters/huimo.html">
+                        <span class="preview-card__media"><img src="images/character-huimo.webp" alt="" loading="lazy"></span>
+                        <span class="preview-card__shade"></span>
+                        <span class="preview-card__copy"><strong>灰漠</strong><small>时间位面的眷顾者</small></span>
+                    </a>
+                    <a class="preview-card" href="characters/wuling.html">
+                        <span class="preview-card__media"><img src="images/character-wuling.webp" alt="" loading="lazy"></span>
+                        <span class="preview-card__shade"></span>
+                        <span class="preview-card__copy"><strong>兀凌·韫</strong><small>极地位面的传承者</small></span>
+                    </a>
+                </div>
+            </section>
+            <section class="archive-tour__spread reveal" id="reading">
+                <div class="archive-tour__text">
+                    <div class="hero__kicker">02　/　THE NOVEL</div>
+                    <h2>旅途</h2>
+                    <p>一个失去一切的兽人少年，在三十六次轮回中寻找真相。</p>
+                    <div class="archive-tour__links">
+                        <a href="novel.html">小说总览 <span aria-hidden="true">↗</span></a>
+                        <a href="stories/index.html">章节目录 <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <div class="archive-tour__media">
+                    <a class="preview-card" href="stories/chapter-00.html">
                         <span class="preview-card__media">
-                            <img src="images/previews/setting.webp" alt="设定页面预览" width="880" height="1000" loading="lazy" decoding="async">
+                            <img src="images/rain-flower-field.webp" alt="雨中的花野" width="2200" height="1237" loading="lazy" decoding="async">
                         </span>
                         <span class="preview-card__shade" aria-hidden="true"></span>
                         <span class="preview-card__copy">
-                            <strong>设定</strong>
-                            <small>The Setting</small>
+                            <strong>序章 · 回忆（1）</strong>
+                            <small>开始阅读 →</small>
                         </span>
                     </a>
-                    <a class="preview-card" href="characters/index.html">
-                        <span class="preview-card__media">
-                            <img src="images/previews/characters.webp" alt="角色页面预览" width="880" height="1000" loading="lazy" decoding="async">
-                        </span>
-                        <span class="preview-card__shade" aria-hidden="true"></span>
-                        <span class="preview-card__copy">
-                            <strong>角色</strong>
-                            <small>Characters</small>
-                        </span>
-                    </a>
-                    <a class="preview-card" href="novel.html">
-                        <span class="preview-card__media">
-                            <img src="images/previews/novel.webp" alt="小说页面预览" width="880" height="1000" loading="lazy" decoding="async">
-                        </span>
-                        <span class="preview-card__shade" aria-hidden="true"></span>
-                        <span class="preview-card__copy">
-                            <strong>小说</strong>
-                            <small>The Novel</small>
-                        </span>
-                    </a>
+                    <div class="opening">
+                        <a href="stories/chapter-00b.html">序章 · 回忆（2）</a>
+                        <a href="stories/chapter-01.html">第一章 · 逃离</a>
+                        <a href="stories/chapter-02.html">第二章 · 兀凌·韫</a>
+                    </div>
+                </div>
+            </section>
+            <section class="archive-tour__spread reveal" id="gallery">
+                <div class="archive-tour__text">
+                    <div class="hero__kicker">03　/　GALLERY</div>
+                    <h2>影像与收藏</h2>
+                    <p>翻看毛五的照片，或去稿件里看看画师笔下的灰漠和兀凌。</p>
+                    <div class="archive-tour__links">
+                        <a href="maowu.html">毛五相册 <span aria-hidden="true">↗</span></a>
+                        <a href="works.html">稿件及周边 <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <div class="archive-tour__media">
                     <a class="preview-card" href="maowu.html">
                         <span class="preview-card__media">
                             <img src="images/previews/maowu.webp" alt="毛五页面预览" width="880" height="1000" loading="lazy" decoding="async">
@@ -121,39 +145,14 @@
                             <small>Commission & Goods</small>
                         </span>
                     </a>
-                    <a class="preview-card" href="guestbook.html">
-                        <span class="preview-card__media">
-                            <img src="images/previews/guestbook.webp" alt="留言板页面预览" width="880" height="1000" loading="lazy" decoding="async">
-                        </span>
-                        <span class="preview-card__shade" aria-hidden="true"></span>
-                        <span class="preview-card__copy">
-                            <strong>留言板</strong>
-                            <small>Message Board</small>
-                        </span>
-                    </a>
-                    <a class="preview-card" href="links.html">
-                        <span class="preview-card__media">
-                            <img src="images/previews/links.webp" alt="友链页面预览" width="880" height="1000" loading="lazy" decoding="async">
-                        </span>
-                        <span class="preview-card__shade" aria-hidden="true"></span>
-                        <span class="preview-card__copy">
-                            <strong>友链</strong>
-                            <small>Friends</small>
-                        </span>
-                    </a>
-                    <a class="preview-card" href="about.html">
-                        <span class="preview-card__media">
-                            <img src="images/previews/about.webp" alt="关于页面预览" width="880" height="1000" loading="lazy" decoding="async">
-                        </span>
-                        <span class="preview-card__shade" aria-hidden="true"></span>
-                        <span class="preview-card__copy">
-                            <strong>关于</strong>
-                            <small>About</small>
-                        </span>
-                    </a>
                 </div>
-            </div>
-        </section>
+            </section>
+            <nav class="archive-tour__end" aria-label="交流与站点信息">
+                <a href="guestbook.html">留言板 ↗</a>
+                <a href="links.html">友情链接 ↗</a>
+                <a href="about.html">关于与授权 ↗</a>
+            </nav>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -212,6 +211,7 @@
     </footer>
 
     <script src="js/rain.js"></script>
+    <script src="js/chapters.js"></script>
     <script src="js/site.js"></script>
 </body>
 </html>

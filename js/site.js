@@ -59,6 +59,7 @@
     function setNav(open) {
         if (!nav || !toggle) return;
         nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         doc.body.classList.toggle('nav-open', open);
         if (open) {
@@ -84,8 +85,57 @@
         });
 
         window.addEventListener('resize', function () {
-            if (window.innerWidth > 860) setNav(false);
+            if (window.innerWidth > 980) setNav(false);
         });
+    }
+
+    /* ---------- 站点及章节搜索 ---------- */
+    var search = doc.querySelector('[data-search]');
+    if (search && window.HTMLDialogElement) {
+        var base = new URL('.', search.href);
+        var entries = [
+            ['世界设定', 'world/index.html'], ['位面档案', 'world/lore.html#planes'],
+            ['角色 · 灰漠', 'characters/huimo.html'], ['角色 · 兀凌·韫', 'characters/wuling.html'],
+            ['角色总览', 'characters/index.html'], ['小说 · 旅途', 'novel.html'],
+            ['章节目录', 'stories/index.html'], ['毛五 · 照片', 'maowu.html'],
+            ['稿件及周边', 'works.html'], ['留言板', 'guestbook.html'],
+            ['友情链接', 'links.html'], ['关于与授权', 'about.html']
+        ].concat(window.dayrainChapters || []);
+        var finder = doc.createElement('dialog');
+        finder.className = 'finder';
+        finder.setAttribute('aria-label', '搜索档案');
+        finder.innerHTML = '<form><input type="search" aria-label="搜索栏目、角色或章节" placeholder="搜索栏目、角色或章节" autofocus><button type="button">关闭</button></form><div class="finder__list"></div>';
+        doc.body.appendChild(finder);
+        var query = finder.querySelector('input');
+        var results = finder.querySelector('.finder__list');
+        function filterEntries() {
+            var term = query.value.trim();
+            results.replaceChildren();
+            entries.forEach(function (entry) {
+                if (!entry[0].includes(term) && !entry[1].includes(term.toLowerCase())) return;
+                var link = doc.createElement('a');
+                link.href = new URL(entry[1], base);
+                link.textContent = entry[0];
+                results.appendChild(link);
+            });
+            if (!results.firstChild) results.textContent = '没有找到匹配的栏目、角色或章节。';
+            results.scrollTop = 0;
+        }
+        search.addEventListener('click', function (event) {
+            event.preventDefault();
+            if (toggle && toggle.offsetWidth) toggle.focus();
+            query.value = '';
+            filterEntries();
+            finder.showModal();
+        });
+        query.addEventListener('input', filterEntries);
+        finder.querySelector('button').onclick = function () { finder.close(); };
+        finder.querySelector('form').onsubmit = function (event) {
+            event.preventDefault();
+            if (results.firstElementChild) results.firstElementChild.click();
+        };
+        results.addEventListener('click', function () { finder.close(); });
+        finder.addEventListener('keydown', function (event) { event.stopPropagation(); });
     }
 
     /* ---------- reveal on scroll ---------- */

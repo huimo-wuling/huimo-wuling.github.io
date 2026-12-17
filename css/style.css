@@ -2944,6 +2944,7 @@ button.entry-card {
     .nav {
         position: fixed;
         inset: 0;
+        height: 100dvh;
         z-index: 55;
         flex-direction: column;
         align-items: flex-start;
@@ -3296,3 +3297,86 @@ button.entry-card {
         color: #111;
     }
 }
+
+/* 首页分章导览 */
+.archive-tour__spread {
+    scroll-margin-top: var(--header-h);
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    align-items: center;
+    gap: 8%;
+    padding: clamp(56px, 7vw, 100px) 0;
+    border-bottom: 1px solid var(--line);
+}
+.archive-tour__text h2 {
+    font: 600 clamp(2rem, 4vw, 3.4rem)/1.4 var(--serif);
+    letter-spacing: .08em;
+    margin: 20px 0;
+    color: var(--paper);
+}
+.archive-tour__text p { max-width: 26em; line-height: 2; color: var(--text-dim); }
+.archive-tour__links, .archive-tour__end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    margin-top: 24px;
+    font: .9rem/2 var(--sans);
+    color: var(--accent);
+}
+.archive-tour__links span { font-size: .75em; }
+.archive-tour__end { justify-content: center; margin: 0; padding: 42px 0; }
+.archive-tour a:hover { color: var(--paper); }
+.archive-tour__media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 24px);
+}
+.archive-tour__media .preview-card:nth-child(2) { margin-top: 44px; }
+.archive-tour__media .preview-card__shade {
+    background: linear-gradient(transparent 40%, rgba(8,11,15,.95));
+}
+.opening { display: grid; font-size: clamp(.84rem, 1.4vw, 1rem); }
+.opening a { padding: 16px 0; border-bottom: 1px solid var(--line-2); }
+.opening a:hover { border-color: var(--accent); }
+@media (min-width: 861px) {
+    #reading .archive-tour__media { grid-area: 1 / 1; }
+    #reading { grid-template-columns: 5fr 4fr; }
+}
+@media (max-width: 860px) {
+    .archive-tour__spread { grid-template-columns: 1fr; gap: 28px; }
+    .archive-tour__media { max-width: 560px; }
+    .archive-tour__links, .archive-tour__end { column-gap: 16px; }
+
+}
+@media (max-width: 420px) {
+    .hero--index .hero__actions .btn { width: auto; padding-inline: 14px; }
+    .archive-tour__media .preview-card__copy strong { font-size: 1rem; }
+}
+
+/* 档案搜索 */
+body:has(.finder[open]) { overflow: hidden; }
+.finder {
+    width: min(540px, 92vw);
+    margin: auto;
+    padding: 22px;
+    background: var(--ink-1);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    color: var(--paper);
+}
+.finder::backdrop { background: rgba(8,11,15,.8); }
+.finder form { display: flex; gap: 12px; }
+.finder input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--line-2);
+    padding: 12px;
+    color: var(--paper);
+    background: var(--ink-2);
+    font: 1rem var(--sans);
+}
+.finder button { background: transparent; border: 0; color: var(--accent); cursor: pointer; }
+.finder__list { max-height: 54dvh; overflow: auto; margin-top: 14px; }
+.finder__list a { display: block; padding: 10px; border-bottom: 1px solid var(--line); }
+.finder__list a:is(:hover,:focus-visible) { color: var(--accent-strong); background: var(--ink-3); }
